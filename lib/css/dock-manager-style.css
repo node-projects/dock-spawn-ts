@@ -1,13 +1,32 @@
+:root {
+    --ds-text: #1e1e1e;
+    --ds-text-muted: #444;
+    --ds-surface: #eeeef2;
+    --ds-background: #fff;
+    --ds-primary: #007acc;
+    --ds-text-on-primary: #fff;
+    --ds-separator: #cccedb;
+
+    --ds-primary-active: color-mix(in srgb, var(--ds-primary) 75%, black);
+    --ds-primary-hover: color-mix(in srgb, var(--ds-primary) 85%, white);
+    --ds-primary-light: color-mix(in srgb, var(--ds-primary) 70%, white);
+    --ds-primary-subtle: color-mix(in srgb, var(--ds-primary) 35%, white);
+
+    --ds-surface-tinted: color-mix(in srgb, var(--ds-surface) 85%, var(--ds-primary) 15%);
+    --ds-surface-tinted-subtle: color-mix(in srgb, var(--ds-surface) 92%, var(--ds-primary) 8%);
+    --ds-surface-tinted-strong: color-mix(in srgb, var(--ds-surface) 75%, var(--ds-primary) 25%);
+}
+
 /* Visual Studio inspired light theme. Geometry lives in dock-manager.css. */
 .panel-base, .dockspan-tab-host, .dock-auto-hide-rail, .dockspab-tab-handle-context-menu {
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: 12px;
-    color: #1e1e1e;
+    color: var(--ds-text);
 }
 .panel-titlebar {
-    background-color: #eeeef2;
-    color: #444;
-    box-shadow: inset 0 -1px #cccedb;
+    background-color: var(--ds-surface);
+    color: var(--ds-text-muted);
+    box-shadow: inset 0 -1px var(--ds-separator);
     pointer-events: auto;
 }
 .panel-titlebar-text {
@@ -23,21 +42,21 @@
     text-decoration: none;
 }
 .panel-titlebar-button-close:hover, .panel-titlebar-button-auto-hide:hover, .dockspan-tab-handle-close-button:hover {
-    color: #1e1e1e;
-    background-color: #c9def5;
+    color: var(--ds-text);
+    background-color: var(--ds-surface-tinted-strong);
 }
 .panel-titlebar-button-close:active, .panel-titlebar-button-auto-hide:active, .dockspan-tab-handle-close-button:active {
-    background-color: #a8c9ed;
+    background-color: var(--ds-primary-subtle);
 }
 .panel-titlebar-button-auto-hide:focus-visible, .dock-auto-hide-tab:focus-visible {
-    outline: 1px solid #007acc;
+    outline: 1px solid var(--ds-primary);
     outline-offset: -2px;
 }
 .panel-content {
     overflow: auto;
 }
 .panel-element-content-container, .dockspan-tab-host, .dockspan-tab-content {
-    background-color: #fff;
+    background-color: var(--ds-background);
 }
 .dialog-floating {
     box-shadow: 0 4px 16px #0003, 0 0 0 1px #a0a0a0;
@@ -50,103 +69,127 @@
     pointer-events: auto;
 }
 .dock-container, .document-manager, .dockspan-tab-handle-list-container, .dockspan-tab-strip-controls {
-    background-color: #eeeef2;
+    background-color: var(--ds-surface);
+}
+.dockspan-tab-strip-controls > * {
+    background-color: var(--ds-surface);
+}
+.dockspan-tab-strip-controls > :hover {
+    background: var(--ds-surface-tinted-strong);
+}
+.dockspan-tab-strip-controls > :focus-visible {
+    outline-color: var(--ds-primary);
+}
+.dockspan-tab-strip-controls > [aria-pressed="true"] {
+    background: var(--ds-primary-subtle);
+}
+.dockspan-tab-strip-controls option {
+    background: var(--ds-background);
+     color: var(--ds-text);
 }
 .splitbar-horizontal, .splitbar-vertical {
-    background-color: #eeeef2;
+    background-color: var(--ds-surface);
 }
 .splitbar-horizontal:hover, .splitbar-vertical:hover {
-    background-color: #c9def5;
+    background-color: var(--ds-surface-tinted-strong);
 }
 .splitbar-horizontal:active, .splitbar-vertical:active, .splitbar-horizontal-ghoust, .splitbar-vertical-ghoust {
-    background-color: #007acc;
+    background-color: var(--ds-primary);
 }
 .dockspan-tab-handle {
-    background-color: #eeeef2;
+    background-color: var(--ds-surface);
     color: #444;
-    box-shadow: inset -1px 0 #cccedb;
+    box-shadow: inset -1px 0 var(--ds-separator);
 }
 .dockspan-tab-handle:hover {
-    background-color: #d9e8f7;
-    color: #1e1e1e;
+    background-color: var(--ds-surface-tinted);
+    color: var(--ds-text);
 }
+.dockspan-tab-handle-marked {
+    box-shadow: inset 0 -3px 0 var(--ds-primary-light);
+    outline: 1px solid var(--ds-primary-light);
+}
+.dock-tab-group-drop-target {
+    outline: 3px solid var(--ds-primary-light);
+}
+
 .dockspan-tab-handle-selected {
-    background-color: #fff;
-    color: #1e1e1e;
-    box-shadow: inset 0 2px #007acc;
+    background-color: var(--ds-background);
+    color: var(--ds-text);
+    box-shadow: inset 0 2px var(--ds-primary);
 }
 .dockspan-tab-handle-selected:hover {
-    background-color: #eef5fc;
+    background-color: var(--ds-surface-tinted-subtle);
 }
 .dockspan-tab-handle-content-seperator {
-    background-color: #cccedb;
+    background-color: var(--ds-separator);
 }
 .dockspan-tab-handle-content-seperator-active, .dockspan-tab-handle-active, .dockspan-panel-active {
-    background-color: #007acc;
+    background-color: var(--ds-primary);
 }
 .dockspan-tab-handle-active, .dockspan-panel-active, .dockspan-panel-titlebar-text-active {
-    color: #fff;
+    color: var(--ds-text-on-primary);
     box-shadow: none;
 }
 .dockspan-tab-handle-active:hover {
-    background-color: #007acc;
-    color: #fff;
+    background-color: var(--ds-primary);
+    color: var(--ds-text-on-primary);
 }
 .dockspan-panel-active .panel-titlebar-button-close:hover,
 .dockspan-panel-active .panel-titlebar-button-auto-hide:hover,
 .dockspan-tab-handle-active .dockspan-tab-handle-close-button:hover {
-    background-color: #1c97ea;
-    color: #fff;
+    background-color: var(--ds-primary-hover);
+    color: var(--ds-text-on-primary);
 }
 .dockspan-panel-active .panel-titlebar-button-close:active,
 .dockspan-panel-active .panel-titlebar-button-auto-hide:active,
 .dockspan-tab-handle-active .dockspan-tab-handle-close-button:active {
-    background-color: #005a9e;
-    color: #fff;
+    background-color: var(--ds-primary-active);
+    color: var(--ds-text-on-primary);
 }
 .dockspan-panel-active .panel-titlebar-button-auto-hide:focus-visible {
-    outline-color: #fff;
+    outline-color: var(--ds-text-on-primary);
 }
 .dock-auto-hide-rail {
-    background-color: #eeeef2;
+    background-color: var(--ds-surface);
 }
 .dock-auto-hide-tab {
     border: 0;
     border-radius: 0;
     background-color: transparent;
-    color: #444;
-    box-shadow: inset 0 -2px #cccedb;
+    color: var(--ds-text-muted);
+    box-shadow: inset 0 -2px var(--ds-separator);
 }
 .dock-auto-hide-left .dock-auto-hide-tab {
-    box-shadow: inset 2px 0 #cccedb;
+    box-shadow: inset 2px 0 var(--ds-separator);
 }
 .dock-auto-hide-right .dock-auto-hide-tab {
-    box-shadow: inset -2px 0 #cccedb;
+    box-shadow: inset -2px 0 var(--ds-separator);
 }
 .dock-auto-hide-tab:hover, .dock-auto-hide-tab[aria-expanded="true"] {
-    color: #007acc;
-    background-color: #fff;
-    box-shadow: inset 0 -2px #007acc;
+    color: var(--ds-primary);
+    background-color: var(--ds-background);
+    box-shadow: inset 0 -2px var(--ds-primary);
 }
 .dock-auto-hide-left .dock-auto-hide-tab:hover,
 .dock-auto-hide-left .dock-auto-hide-tab[aria-expanded="true"] {
-    box-shadow: inset 2px 0 #007acc;
+    box-shadow: inset 2px 0 var(--ds-primary);
 }
 .dock-auto-hide-right .dock-auto-hide-tab:hover,
 .dock-auto-hide-right .dock-auto-hide-tab[aria-expanded="true"] {
-    box-shadow: inset -2px 0 #007acc;
+    box-shadow: inset -2px 0 var(--ds-primary);
 }
 .dock-auto-hide-overlay {
-    box-shadow: 0 3px 12px #00000026, 0 0 0 1px #cccedb;
+    box-shadow: 0 3px 12px #00000026, 0 0 0 1px var(--ds-separator);
 }
 .dock-wheel-panel-preview {
-    background-color: #007acc40;
-    outline: 1px solid #007acc;
+    background-color: rgb(from var(--ds-primary) r g b / 25%);
+    outline: 1px solid var(--ds-primary);
     outline-offset: -1px;
 }
 .dockspab-tab-handle-context-menu {
-    background-color: #f6f6f6;
-    border: 1px solid #cccedb;
+    background-color: var(--ds-surface);
+    border: 1px solid var(--ds-separator);
     padding: 2px;
     box-shadow: 0 2px 8px #00000026;
 }
@@ -155,6 +198,18 @@
 }
 .dockspab-tab-handle-context-menu > div:hover {
     padding: 5px 20px 5px 10px;
-    background-color: #c9def5;
-    color: #1e1e1e;
+    background-color: var(--ds-surface-tinted-strong);
+    color: var(--ds-text);
+}
+.dock-fullscreen-button:hover {
+    background: var(--ds-surface-tinted-strong);
+}
+
+.dock-fullscreen-button:focus-visible {
+    outline-color: var(--ds-primary);
+}
+
+.dock-fullscreen-overlay {
+    background-color: var(--ds-background);
+    color: var(--ds-text-muted);
 }
