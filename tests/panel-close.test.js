@@ -1,6 +1,26 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { DockManager } from '../lib/js/DockManager.js';
 import { PanelContainer } from '../lib/js/PanelContainer.js';
+
+test('closing the remembered document while a dialog has focus releases the focus target', () => {
+    const manager = Object.create(DockManager.prototype);
+    const document = { isDialog: false };
+    const dialog = { isDialog: true };
+    Object.assign(manager, {
+        _lastPanelNotADialog: document,
+        _activePanel: dialog,
+        layoutEventListeners: [],
+        _checkShowBackgroundContext() {},
+    });
+
+    manager.notifyOnClosePanel({ isDialog: false });
+    assert.equal(manager._lastPanelNotADialog, document);
+
+    manager.notifyOnClosePanel(document);
+    assert.equal(manager._lastPanelNotADialog, null);
+    assert.equal(manager.activePanel, dialog);
+});
 
 test('close waits for asynchronous close callbacks and panel removal', async () => {
     const panel = Object.create(PanelContainer.prototype);

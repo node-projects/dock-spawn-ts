@@ -878,6 +878,8 @@ export class DockManager {
     }
 
     notifyOnClosePanel(panel: PanelContainer) {
+        if (this._lastPanelNotADialog === panel)
+            this._lastPanelNotADialog = null;
         this._checkShowBackgroundContext();
         if (this.activePanel == panel)
             this.activePanel = null;
