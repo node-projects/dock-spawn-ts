@@ -7,10 +7,11 @@
     --ds-text-on-primary: #fff;
     --ds-separator: #cccedb;
 
-    --ds-primary-active: color-mix(in srgb, var(--ds-primary) 75%, black);
+    --ds-primary-dark: color-mix(in srgb, var(--ds-primary) 75%, black);
     --ds-primary-hover: color-mix(in srgb, var(--ds-primary) 85%, white);
     --ds-primary-light: color-mix(in srgb, var(--ds-primary) 70%, white);
-    --ds-primary-subtle: color-mix(in srgb, var(--ds-primary) 35%, white);
+
+    --ds-primary-active: color-mix(in srgb, var(--ds-primary) 35%, var(--ds-background));
 
     --ds-surface-tinted: color-mix(in srgb, var(--ds-surface) 85%, var(--ds-primary) 15%);
     --ds-surface-tinted-subtle: color-mix(in srgb, var(--ds-surface) 92%, var(--ds-primary) 8%);
@@ -46,7 +47,7 @@
     background-color: var(--ds-surface-tinted-strong);
 }
 .panel-titlebar-button-close:active, .panel-titlebar-button-auto-hide:active, .dockspan-tab-handle-close-button:active {
-    background-color: var(--ds-primary-subtle);
+    background-color: var(--ds-primary-active);
 }
 .panel-titlebar-button-auto-hide:focus-visible, .dock-auto-hide-tab:focus-visible {
     outline: 1px solid var(--ds-primary);
@@ -81,7 +82,7 @@
     outline-color: var(--ds-primary);
 }
 .dockspan-tab-strip-controls > [aria-pressed="true"] {
-    background: var(--ds-primary-subtle);
+    background: var(--ds-primary-active);
 }
 .dockspan-tab-strip-controls option {
     background: var(--ds-background);
@@ -144,7 +145,7 @@
 .dockspan-panel-active .panel-titlebar-button-close:active,
 .dockspan-panel-active .panel-titlebar-button-auto-hide:active,
 .dockspan-tab-handle-active .dockspan-tab-handle-close-button:active {
-    background-color: var(--ds-primary-active);
+    background-color: var(--ds-primary-dark);
     color: var(--ds-text-on-primary);
 }
 .dockspan-panel-active .panel-titlebar-button-auto-hide:focus-visible {
