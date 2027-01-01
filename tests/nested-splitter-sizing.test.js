@@ -62,6 +62,20 @@ function fixture(t, vertical) {
     return { axis, leaf, split, resize, drag, manager };
 }
 
+for (const vertical of [false, true]) {
+    test(`repeated proportional resize preserves bordered panel ${vertical ? 'height' : 'width'}`, async t => {
+        const { axis, leaf, split, resize } = fixture(t, vertical);
+        const first = leaf('panel', 300);
+        const last = leaf('panel', 500);
+        Object.defineProperty(first.containerElement, vertical ? 'clientHeight' : 'clientWidth', {
+            get: () => first[axis] - 2
+        });
+        const container = await split([first, last], [300, 500]);
+        for (let i = 0; i < 10; i++) await resize(container, 805);
+        assert.deepEqual([first[axis], last[axis]], [300, 500]);
+    });
+}
+
 for (const vertical of [false, true]) for (const before of [false, true]) for (const strategy of [undefined, 'proportional', 'split-reference', 'equal-distribution']) {
     test(`${strategy ?? 'default'} docking ${before ? 'before' : 'after'} a ${vertical ? 'vertical' : 'horizontal'} target from a floating dialog`, async t => {
         const { axis, leaf, split, resize, manager } = fixture(t, vertical);

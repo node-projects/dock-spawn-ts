@@ -289,13 +289,13 @@ export class SplitterPanel {
                 pending.push(childContainer.resize(!childContainer.width ? width : childContainer.width, height, context));
         }
 
-        let totalChildPanelSize = 0;
-        this.childContainers.forEach((container) => {
+        // Use the same dimensions for the total and the individual shares.
+        // clientWidth/clientHeight would subtract panel borders on every layout.
+        const sizes = this.childContainers.map(container => {
             const original = context?.proportionalSizes.get(container) ?? container;
-            let size = this.stackedVertical ? original.height : original.width;
-            totalChildPanelSize += size;
+            return this.stackedVertical ? original.height : original.width;
         });
-        totalChildPanelSize = Math.max(totalChildPanelSize, 1);
+        const totalChildPanelSize = Math.max(sizes.reduce((sum, size) => sum + size, 0), 1);
         let scaleMultiplier = targetTotalChildPanelSize / totalChildPanelSize;
 
         let updatedTotalChildPanelSize = 0;
@@ -303,10 +303,7 @@ export class SplitterPanel {
             let child = this.childContainers[i];
             if (child.containerElement.style.display == 'none')
                 child.containerElement.style.display = 'block';
-            const initial = context?.proportionalSizes.get(child);
-            let original = initial ? (this.stackedVertical ? initial.height : initial.width)
-                : (this.stackedVertical ? child.containerElement.clientHeight : child.containerElement.clientWidth);
-            let newSize = Math.floor(original * scaleMultiplier);
+            let newSize = Math.floor(sizes[i] * scaleMultiplier);
             updatedTotalChildPanelSize += newSize;
 
             if (i === this.childContainers.length - 1)
